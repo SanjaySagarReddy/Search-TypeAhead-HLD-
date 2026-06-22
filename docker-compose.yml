@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: typeahead-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: typeahead
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - typeahead-net
+
+  redis-0:
+    image: redis:7
+    container_name: typeahead-redis-0
+    ports:
+      - "6379:6379"
+    networks:
+      - typeahead-net
+
+  redis-1:
+    image: redis:7
+    container_name: typeahead-redis-1
+    ports:
+      - "6380:6379"
+    networks:
+      - typeahead-net
+
+  redis-2:
+    image: redis:7
+    container_name: typeahead-redis-2
+    ports:
+      - "6381:6379"
+    networks:
+      - typeahead-net
+
+volumes:
+  pgdata:
+
+networks:
+  typeahead-net:
+    driver: bridge
